@@ -107,6 +107,12 @@ para celular simples e internet fraca.
 - **Avisos oficiais** ativos perto do seu GPS:
   - **INMET** — você dentro da área do aviso ou até 30 km dela;
   - **Cemaden** — município em alerta até 60 km.
+- **Trechos interditados (v1.8)**: os **39 pontos** de interdição ou
+  restrição em rodovias de MS do boletim **BPMRv/Agesul de 21/12/2026,
+  às 7h**, com situação, desvio e fonte de cada ponto — incluindo os
+  quatro da **MS-141** (km 53, 100, 125 Ponte Preta e 139,2). É um
+  retrato daquele horário, **não é tempo real**: confirme antes de
+  viajar pelo **198** ou **191**.
 - **Risco estimado** de alagamento em **pontes, vaus e rios** perto de
   você (OpenStreetMap), pontuado por chuva prevista em 72 h, solo
   molhado, vazão do rio subindo e trecho baixo.
