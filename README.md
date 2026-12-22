@@ -45,8 +45,13 @@ e o código é aberto para qualquer pessoa conferir, usar e melhorar.
 
 1. Baixe o arquivo **[`terminal-clima.apk`](terminal-clima.apk)** deste
    repositório (ou na aba **Releases**).
-2. Toque no arquivo baixado. O Android vai pedir permissão para instalar
-   de fonte desconhecida — é o normal para APK fora da Play Store. Permita.
+2. Toque no arquivo baixado. **O Android vai mostrar um aviso de que o
+   app não é confiável / de fonte desconhecida, e o Play Protect pode
+   dizer que não reconhece o desenvolvedor.** Isso acontece com todo
+   APK instalado fora da Play Store — não quer dizer que o app seja
+   vírus. Toque em **"Mais detalhes" → "Instalar mesmo assim"** e
+   permita a instalação. O código deste repositório é aberto: qualquer
+   pessoa pode conferir o que o app faz antes de instalar.
 3. Abra o app e permita **notificações** e **localização** quando ele pedir.
 4. Na aba **Monitor**, ligue a chave para receber avisos mesmo com o app
    fechado. Para o monitor não ser morto pela economia de bateria, tire o
