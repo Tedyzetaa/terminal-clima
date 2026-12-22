@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal de Clima — chuva, radar e alertas de enchente perto de você</title>
+<meta name="description" content="Aplicativo Android gratuito: cenários de chuva dos próximos 7 dias, radar animado, nuvens de satélite das últimas 48 horas, setas de vento, avisos oficiais do INMET e do Cemaden, trechos interditados e monitor com notificação. Sem anúncios, sem cadastro.">
+<meta name="theme-color" content="#0b2239">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Terminal de Clima — grátis, sem anúncios">
+<meta property="og:description" content="Chuva, radar, nuvens e alertas de enchente perto de você. Feito para quem precisa saber se a estrada vai estar passável amanhã.">
+<meta property="og:image" content="imagens/capa.jpg">
+<link rel="icon" href="imagens/icone.png">
+<style>
+:root{--fundo:#081826;--fundo2:#0b2239;--cartao:#102c47;--cartao2:#14334f;--texto:#eef5fb;--suave:#b9cbdc;--azul:#2f9df4;--azul2:#1b78c7;--verde:#35c759;--amarelo:#ffc933;--vermelho:#ff5147;--borda:#1e405f;--raio:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--fundo2),var(--fundo) 420px);color:var(--texto);line-height:1.6}
+a{color:var(--azul)}
+img{max-width:100%;height:auto;display:block}
+.envoltorio{width:min(1080px,92%);margin:0 auto}
+header.topo{position:sticky;top:0;z-index:10;background:rgba(8,24,38,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--borda)}
+.topo-in{display:flex;align-items:center;gap:12px;padding:10px 0}
+.topo-in img{width:38px;height:38px;border-radius:9px}
+.topo nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+.topo nav a{color:var(--suave);text-decoration:none;font-size:.95rem}
+.hero{padding:56px 0 30px;text-align:center}
+.hero .icone{width:112px;height:112px;margin:0 auto 18px;border-radius:26px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.12;margin:0 0 14px}
+.hero p.chamada{font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--suave);max-width:720px;margin:0 auto 26px}
+.botoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn-principal{background:var(--verde);color:#06280f}
+.btn-secundario{background:var(--cartao2);color:var(--texto);border:1px solid var(--borda)}
+.selos{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.selo{background:var(--cartao);border:1px solid var(--borda);border-radius:999px;padding:6px 14px;font-size:.9rem;color:var(--suave)}
+section{padding:44px 0}
+h2{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.2;margin:0 0 12px}
+.sub{color:var(--suave);max-width:760px;margin:0 0 26px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.cartao{background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio);padding:22px}
+.cartao h3{margin:0 0 8px}
+.cartao p,.cartao li{color:var(--suave)}
+.cartao ul{margin:8px 0 0;padding-left:20px}
+.emoji{font-size:1.7rem;line-height:1}
+.telas{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.tela{background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio);padding:14px;text-align:center;margin:0}
+.tela img{border-radius:12px;margin:0 auto}
+.tela figcaption{color:var(--suave);font-size:.92rem;margin-top:10px}
+.aviso{background:#3a2c07;border:1px solid #8a6d1a;border-radius:var(--raio);padding:20px 22px}
+.aviso strong{color:var(--amarelo)}
+.perigo{background:#3a100d;border-color:#8a2a22}
+.perigo strong{color:var(--vermelho)}
+ol.passos{counter-reset:passo;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+ol.passos li{background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio);padding:18px 20px 18px 74px;position:relative;color:var(--suave)}
+ol.passos li::before{counter-increment:passo;content:counter(passo);position:absolute;left:18px;top:16px;width:38px;height:38px;border-radius:50%;background:var(--azul2);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+ol.passos strong{color:var(--texto)}
+table{width:100%;border-collapse:collapse;background:var(--cartao);border:1px solid var(--borda)}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--borda)}
+th{background:var(--cartao2)}td{color:var(--suave)}
+details{background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio);padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--suave)}
+.video-caixa{max-width:420px;margin:0 auto;background:var(--cartao);border:1px solid var(--borda);border-radius:var(--raio);padding:14px;text-align:center}
+.video-caixa video{width:100%;border-radius:12px;background:#000}
+.video-caixa p{color:var(--suave);font-size:.92rem}
+.telefones{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;text-align:center}
+.telefones .cartao strong{font-size:1.7rem;display:block}
+footer{border-top:1px solid var(--borda);padding:34px 0 46px;color:var(--suave);font-size:.94rem}
+@media(max-width:640px){.topo nav{display:none}.hero{padding-top:36px}ol.passos li{padding-left:64px}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="envoltorio topo-in">
+<img src="imagens/icone.png" alt="Ícone do Terminal de Clima"><strong>Terminal de Clima</strong>
+<nav><a href="#recursos">Recursos</a><a href="#telas">Telas</a><a href="#instalar">Como instalar</a><a href="#fontes">Fontes</a><a href="#perguntas">Perguntas</a></nav>
+</div></header>
+<div class="envoltorio">
+<div class="hero">
+<img class="icone" src="imagens/icone.png" alt="Ícone do aplicativo Terminal de Clima">
+<h1>Chuva, radar e alertas de enchente perto de você</h1>
+<p class="chamada">Aplicativo Android <strong>gratuito, sem anúncios e sem cadastro</strong> para saber se vai chover, de onde a chuva vem, quais avisos oficiais valem para a sua região e quais pontes e trechos de estrada estão em risco.</p>
+<div class="botoes">
+<a class="btn btn-principal" href="terminal-clima.apk" download>⬇ Baixar o aplicativo (APK)</a>
+<a class="btn btn-secundario" href="https://github.com/Tedyzetaa/terminal-clima">Ver no GitHub</a>
+</div>
+<div class="selos"><span class="selo">Versão 1.8</span><span class="selo">Android 8.0 ou mais novo</span><span class="selo">Cerca de 57 KB — leve</span><span class="selo">Código aberto (MIT)</span><span class="selo">Sem anúncios</span></div>
+</div>
+
+<section id="porque">
+<h2>Por que ele existe</h2>
+<p class="sub">O Terminal de Clima nasceu em Ivinhema, Mato Grosso do Sul, numa época em que as chuvas alagaram estradas, encobriram pontes e isolaram trechos inteiros da região — MS-141, BR-376 e várias estradas vicinais ficaram interditadas ou em meia pista.</p>
+<div class="grade">
+<div class="cartao"><div class="emoji">🌊</div><h3>El Niño e as chuvas</h3><p>Com o El Niño forte, o padrão de chuvas muda: no Centro-Oeste e no Sul do país, episódios de chuva intensa e concentrada ficam mais frequentes, com rios subindo rápido e solo já encharcado de uma chuva para a outra. É o cenário em que uma estrada passável de manhã pode estar encoberta à tarde.</p></div>
+<div class="cartao"><div class="emoji">🛣️</div><h3>A situação das estradas</h3><p>Num único boletim recente do Batalhão de Polícia Militar Rodoviária e da Agesul, foram <strong>39 pontos</strong> de interdição ou restrição em rodovias de Mato Grosso do Sul — incluindo quatro só na MS-141, entre ponte encoberta, pista rompida e meia pista. Quem depende da estrada precisa dessa informação antes de sair.</p></div>
+<div class="cartao"><div class="emoji">🤝</div><h3>Gratuito, de propósito</h3><p>Quem vive onde a chuva muda a rotina não deveria pagar para saber se consegue voltar para casa. Por isso o aplicativo é gratuito, sem anúncios, sem compras e sem cadastro — e o código é aberto, para qualquer pessoa conferir o que ele faz, usar e melhorar.</p></div>
+</div>
+</section>
+
+<section id="video">
+<h2>Veja o aplicativo funcionando</h2>
+<p class="sub">Vídeo curto mostrando as telas do Terminal de Clima no celular.</p>
+<div class="video-caixa">
+<!-- Para publicar o vídeo, coloque o arquivo como video.mp4 nesta mesma pasta. -->
+<video id="video-app" controls playsinline preload="none" poster="imagens/radar-vento-alertas.jpg">
+<source src="video.mp4" type="video/mp4">
+Seu navegador não reproduz vídeo. Baixe o aplicativo e veja direto no celular.
+</video>
+<p>Se o vídeo não carregar, as capturas de tela abaixo mostram as principais telas.</p>
+</div>
+</section>
+
+<section id="recursos">
+<h2>O que o aplicativo mostra</h2>
+<p class="sub">Ele usa o GPS do celular para mostrar a sua cidade automaticamente. Sem permissão de localização, continua funcionando com a última cidade salva ou com a cidade padrão (Ivinhema/MS). São quatro abas:</p>
+<div class="grade">
+<div class="cartao"><div class="emoji">🌦️</div><h3>Aba Chuva — próximos 7 dias</h3><ul>
+<li>Resumo direto no topo, em linguagem simples: <em>“Seco até sexta. Chuva provável sábado, moderada, alagamento improvável.”</em></li>
+<li>Por dia: chance de chover, quantidade esperada em milímetros, nível (seco, fraca, moderada ou forte) e barra animada.</li>
+<li>Toque num dia para ver os detalhes: os 6 modelos de previsão, energia para tempestade (CAPE), umidade, ponto de orvalho, rajadas e nuvens.</li>
+<li>A simulação junta 6 modelos (GFS/NOAA, ECMWF, ICON, GEM, JMA e Météo-France) e roda 3.000 cenários sobre a divergência entre eles. É simulação estatística, não previsão oficial — e o aplicativo deixa isso claro na tela.</li></ul></div>
+<div class="cartao"><div class="emoji">🗺️</div><h3>Aba Radar — mapa animado</h3><ul>
+<li><strong>Radar de chuva</strong> das últimas ~2 horas, com previsão curta quando disponível.</li>
+<li><strong>Nuvens das últimas 48 horas</strong> por satélite GOES-East da NASA, 1 quadro por hora, para ver de onde as nuvens vêm.</li>
+<li><strong>Setas de vento</strong> sobre o mapa, apontando para onde o vento sopra, com cor por velocidade.</li>
+<li><strong>Marcadores de alerta</strong> agrupados quando o mapa está afastado; toque no grupo para aproximar.</li>
+<li><strong>Modo AO VIVO</strong>: radar, vento, alertas e sua posição atualizando sozinhos a cada 1, 2, 5 ou 10 minutos.</li></ul></div>
+<div class="cartao"><div class="emoji">⚠️</div><h3>Aba Alertas — enchentes e estradas</h3><ul>
+<li><strong>Avisos oficiais</strong> ativos perto de você: INMET (você dentro da área do aviso ou até 30 km dela) e Cemaden (município em alerta até 60 km).</li>
+<li><strong>Trechos interditados</strong>: os 39 pontos do boletim BPMRv/Agesul de 21/12/2026, às 7h, com situação, desvio e fonte — incluindo os quatro da MS-141 (km 53, 100, 125 Ponte Preta e 139,2). É um retrato daquele horário, não é tempo real.</li>
+<li><strong>Risco estimado</strong> de alagamento em pontes, vaus e rios perto de você, calculado por chuva prevista em 72 horas, solo molhado, vazão do rio e trecho baixo.</li>
+<li>Telefones oficiais na tela: PRF 191, Polícia Militar Rodoviária 198, Defesa Civil 199, Bombeiros 193.</li></ul></div>
+<div class="cartao"><div class="emoji">🔔</div><h3>Aba Monitor — aviso com o app fechado</h3><ul>
+<li>Verifica o risco a cada ~30 minutos em segundo plano, mesmo depois de reiniciar o celular.</li>
+<li>Notifica com vibração <strong>só quando o nível de risco sobe</strong> ou surge aviso oficial novo perto de você — sem spam.</li>
+<li>Em segundo plano usa a última localização salva, sem GPS contínuo, para não gastar bateria.</li></ul></div>
+</div>
+</section>
+
+<section id="telas">
+<h2>Telas do aplicativo</h2>
+<div class="telas">
+<figure class="tela"><img src="imagens/radar-vento-alertas.jpg" alt="Mapa com radar, setas de vento e marcadores de alerta" loading="lazy"><figcaption>Radar, vento e alertas no mapa</figcaption></figure>
+<figure class="tela"><img src="imagens/nuvens-48h.jpg" alt="Mapa de nuvens por satélite das últimas 48 horas" loading="lazy"><figcaption>Nuvens das últimas 48 horas (satélite GOES)</figcaption></figure>
+<figure class="tela"><img src="imagens/cenarios.jpg" alt="Cenários de chuva dos próximos 7 dias" loading="lazy"><figcaption>Cenários de chuva dos próximos 7 dias</figcaption></figure>
+<figure class="tela"><img src="imagens/alertas.jpg" alt="Aba de alertas de enchente e estradas" loading="lazy"><figcaption>Alertas de enchente e estradas</figcaption></figure>
+</div>
+</section>
+
+<section id="instalar">
+<h2>Como instalar (passo a passo)</h2>
+<p class="sub">O aplicativo ainda não está na Play Store, então a instalação é pelo arquivo APK. Leva menos de um minuto:</p>
+<ol class="passos">
+<li><strong>Baixe o arquivo.</strong> Toque no botão <a href="terminal-clima.apk" download>Baixar o aplicativo (APK)</a> no topo desta página, ou baixe pelo <a href="https://github.com/Tedyzetaa/terminal-clima">GitHub</a>. O arquivo tem cerca de 57 KB.</li>
+<li><strong>Abra o arquivo baixado.</strong> Ele fica na pasta Downloads do celular. Toque nele para começar a instalação.</li>
+<li><strong>Permita a instalação.</strong> Na primeira vez, o Android pede permissão para instalar aplicativos desta fonte (o navegador ou o gerenciador de arquivos). Toque em <strong>Configurações</strong>, ative <strong>Permitir desta fonte</strong> e volte.</li>
+<li><strong>Se aparecer o aviso de aplicativo não confiável, instale mesmo assim.</strong> O Android e o Play Protect mostram esse aviso para <em>todo</em> aplicativo instalado fora da Play Store, porque o desenvolvedor ainda não é reconhecido pela Google — isso não quer dizer que o aplicativo seja vírus. Toque em <strong>Mais detalhes → Instalar mesmo assim</strong>. O código é aberto e pode ser conferido no GitHub antes de instalar.</li>
+<li><strong>Abra o aplicativo e permita notificações e localização</strong> quando ele pedir. A localização serve para mostrar a sua cidade; sem ela, o aplicativo usa a cidade padrão.</li>
+<li><strong>Ligue o Monitor.</strong> Na aba <strong>Monitor</strong>, ative a chave para receber avisos mesmo com o aplicativo fechado. Para o Android não matar o monitor na economia de bateria, tire o Terminal de Clima da otimização de bateria nas configurações do celular (Configurações → Aplicativos → Terminal de Clima → Bateria → Sem restrições, ou caminho parecido conforme o aparelho).</li>
+<li><strong>Pronto.</strong> Para atualizar depois, baixe o APK novo e instale por cima — seus dados e configurações são mantidos.</li>
+</ol>
+<div class="aviso" style="margin-top:18px"><strong>Requer Android 8.0 ou mais novo</strong> e internet para atualizar os dados. Funciona em celular simples e com internet fraca: o aplicativo é leve e as consultas são pequenas.</div>
+</section>
+
+<section id="fontes">
+<h2>De onde vêm os dados</h2>
+<p class="sub">Todas as fontes são abertas, sem chave e sem custo. O aplicativo não tem servidor próprio recebendo os seus dados.</p>
+<table>
+<tr><th>Dado</th><th>Fonte</th></tr>
+<tr><td>Previsão e modelos (GFS, ECMWF, ICON, GEM, JMA, Météo-France)</td><td><a href="https://open-meteo.com">Open-Meteo</a></td></tr>
+<tr><td>Radar de chuva</td><td><a href="https://www.rainviewer.com">RainViewer</a></td></tr>
+<tr><td>Nuvens por satélite (GOES-East)</td><td><a href="https://nasa-gibs.github.io/gibs-api-docs/">NASA GIBS</a></td></tr>
+<tr><td>Avisos meteorológicos oficiais</td><td><a href="https://portal.inmet.gov.br">INMET</a></td></tr>
+<tr><td>Alertas de risco geológico e hidrológico</td><td><a href="https://www.gov.br/cemaden">Cemaden</a></td></tr>
+<tr><td>Mapa, pontes, vaus e rios</td><td><a href="https://www.openstreetmap.org">OpenStreetMap</a></td></tr>
+<tr><td>Vazão de rios (GloFAS)</td><td><a href="https://open-meteo.com/en/docs/flood-api">Open-Meteo Flood</a></td></tr>
+<tr><td>Trechos interditados em MS</td><td>Boletim BPMRv/Agesul de 21/12/2026, às 7h</td></tr>
+</table>
+</section>
+
+<section id="privacidade">
+<h2>Privacidade</h2>
+<div class="grade">
+<div class="cartao"><h3>Sem cadastro</h3><p>O aplicativo não pede nome, e-mail, telefone nem documentos.</p></div>
+<div class="cartao"><h3>Sem anúncios</h3><p>Nenhum anúncio e nenhum rastreamento entre aplicativos.</p></div>
+<div class="cartao"><h3>Localização no aparelho</h3><p>A sua localização fica no celular. As coordenadas só são enviadas às fontes abertas listadas acima, para buscar a previsão e o nome da cidade da sua região.</p></div>
+<div class="cartao"><h3>Apagar tudo</h3><p>Limpe os dados do aplicativo nas configurações do Android ou desinstale. Política completa: <a href="privacidade.html">página de privacidade</a>.</p></div>
+</div>
+</section>
+
+<section id="perguntas">
+<h2>Perguntas frequentes</h2>
+<details><summary>O aplicativo é mesmo gratuito?</summary><p>Sim. Gratuito, sem anúncios, sem compras dentro do aplicativo e sem cadastro. O código é aberto (licença MIT) no GitHub.</p></details>
+<details><summary>Por que o Android diz que o aplicativo não é confiável?</summary><p>Porque ele é instalado fora da Play Store. Esse aviso aparece para qualquer APK assim, já que a Google não reconhece o desenvolvedor. Toque em “Mais detalhes → Instalar mesmo assim”. Se quiser conferir antes, todo o código está aberto no GitHub.</p></details>
+<details><summary>Ele funciona fora de Ivinhema?</summary><p>Sim. Previsão, radar, nuvens, vento, avisos oficiais e risco de pontes e rios funcionam para qualquer cidade pelo GPS. Só a lista de trechos interditados é específica das rodovias de Mato Grosso do Sul.</p></details>
+<details><summary>A previsão de chuva é oficial?</summary><p>Não. Os cenários são uma simulação estatística a partir de 6 modelos de previsão. Eles mostram a chance e a quantidade esperada, com a incerteza visível — mas não substituem os avisos oficiais do INMET, do Cemaden e da Defesa Civil.</p></details>
+<details><summary>Se não há marcador na minha estrada, ela está livre?</summary><p>Não necessariamente. O risco de pontes e rios é uma estimativa, e a lista de interdições é um retrato do boletim das 7h daquele dia. Ausência de marcador não garante estrada livre. Antes de viajar, confirme pelo 198 (Polícia Militar Rodoviária) ou 191 (PRF).</p></details>
+<details><summary>O monitor gasta muita bateria?</summary><p>Pouco. Ele verifica a cada ~30 minutos usando a última localização salva, sem GPS contínuo, e só notifica quando o risco sobe ou surge aviso oficial novo.</p></details>
+<details><summary>Precisa de internet?</summary><p>Sim, para buscar previsão, radar, satélite e avisos. As consultas são pequenas e funcionam com internet fraca.</p></details>
+</section>
+
+<section id="emergencia">
+<h2>Em emergência</h2>
+<div class="aviso perigo" style="margin-bottom:18px"><strong>Este aplicativo não substitui a Defesa Civil nem os órgãos oficiais.</strong> Nunca atravesse trecho alagado, mesmo que pareça raso. Siga as orientações oficiais da sua cidade.</div>
+<div class="telefones">
+<div class="cartao"><strong>199</strong>Defesa Civil</div>
+<div class="cartao"><strong>193</strong>Bombeiros</div>
+<div class="cartao"><strong>191</strong>Polícia Rodoviária Federal</div>
+<div class="cartao"><strong>198</strong>Polícia Militar Rodoviária</div>
+</div>
+</section>
+
+<section style="text-align:center">
+<h2>Baixe e compartilhe</h2>
+<p class="sub" style="margin-left:auto;margin-right:auto">Se o Terminal de Clima ajudar você, compartilhe com quem mora perto de rio ou depende de estrada de terra.</p>
+<div class="botoes">
+<a class="btn btn-principal" href="terminal-clima.apk" download>⬇ Baixar o aplicativo (APK)</a>
+<a class="btn btn-secundario" href="https://github.com/Tedyzetaa/terminal-clima">Código no GitHub</a>
+</div>
+</section>
+</div>
+
+<footer><div class="envoltorio">
+<p>Terminal de Clima — feito em Ivinhema/MS, para quem precisa saber se a estrada vai estar passável amanhã.</p>
+<p>Dados: Open-Meteo, RainViewer, NASA GIBS, INMET, Cemaden, OpenStreetMap e boletim BPMRv/Agesul. Mapa © contribuidores do OpenStreetMap. Código aberto sob licença MIT.</p>
+<p><a href="privacidade.html">Política de privacidade</a> · <a href="https://github.com/Tedyzetaa/terminal-clima">GitHub</a></p>
+</div></footer>
+
+<script>
+// Mostra os controles apenas se o arquivo video.mp4 existir nesta pasta.
+(function(){
+  var v=document.getElementById('video-app');
+  fetch('video.mp4',{method:'HEAD'}).then(function(r){
+    if(!r.ok){v.removeAttribute('controls');}
+  }).catch(function(){v.removeAttribute('controls');});
+})();
+</script>
+</body>
+</html>
